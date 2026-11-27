@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manantial Manual de Marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: 16:9 "frames" sized in container units (cqw), so screen and PDF render identically. Light editorial pages alternate with dark cinema pages. */
+:root{
+  --naranja:#FA6011;
+  --naranja-hondo:#D94A00;
+  --crema:#FDF2E6;
+  --papel:#FFF9F2;
+  --blanco:#FFFFFF;
+  --tinta:#16110E;
+  --tinta-2:#2A211C;
+  --gris:#6F6058;
+  --azul:#2E2BFF;
+  --rosa:#FF2E8B;
+  --lima:#C6FF2E;
+  --violeta:#7B2BFF;
+  --cian:#00D2FF;
+  --kraft:#C49A6C;
+  --f-display:"Fredoka","Nunito","Arial Rounded MT Bold",system-ui,sans-serif;
+  --f-body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#0d0a08;color:var(--tinta);font-family:var(--f-body);-webkit-font-smoothing:antialiased;
+  padding-block:88px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+
+/* ---------- toolbar ---------- */
+.toolbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:14px max(20px,env(safe-area-inset-right,0px)) 14px max(20px,env(safe-area-inset-left,0px));
+  background:rgba(13,10,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);color:var(--crema)}
+.toolbar .brand{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.toolbar .brand i{width:9px;height:9px;border-radius:50%;background:var(--naranja);box-shadow:0 0 12px var(--naranja)}
+.btn-pdf{appearance:none;border:0;cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.08em;
+  color:var(--blanco);background:var(--naranja);padding:12px 22px;border-radius:999px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 0 0 3px rgba(255,255,255,.95),0 10px 30px -8px rgba(250,96,17,.9);transition:transform .15s ease,box-shadow .15s ease}
+.btn-pdf:hover{transform:translateY(-1px);box-shadow:0 0 0 3px #fff,0 14px 36px -8px rgba(250,96,17,1)}
+.btn-pdf:focus-visible{outline:3px solid var(--lima);outline-offset:4px}
+.btn-pdf svg{width:18px;height:18px}
+.tip{font-size:12px;opacity:.6;font-family:var(--f-body)}
+@media (max-width:700px){.tip{display:none}}
+
+/* ---------- pages ---------- */
+.deck{max-width:1600px;margin:0 auto;display:grid;gap:28px}
+.page{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;container-type:inline-size;background:var(--papel);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.8);isolation:isolate}
+.page > *{min-width:0}
+.pad{position:absolute;inset:0;padding:4.6cqw 5.2cqw}
+.run{position:absolute;left:5.2cqw;right:5.2cqw;top:2.2cqw;display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:.62cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--gris);z-index:5}
+.run b{color:var(--naranja);font-weight:700}
+.folio{position:absolute;right:5.2cqw;bottom:2.2cqw;font-family:var(--f-mono);font-size:.62cqw;letter-spacing:.18em;color:var(--gris);z-index:5}
+.folio-l{position:absolute;left:5.2cqw;bottom:2.2cqw;font-family:var(--f-mono);font-size:.62cqw;letter-spacing:.18em;color:var(--gris);text-transform:uppercase;z-index:5}
+.eyebrow{font-family:var(--f-mono);font-size:.8cqw;letter-spacing:.22em;text-transform:uppercase;color:var(--naranja);font-weight:500}
+.h-xl{font-family:var(--f-display);font-weight:700;font-size:6.4cqw;line-height:.92;letter-spacing:-.02em}
+.h-l{font-family:var(--f-display);font-weight:700;font-size:4.2cqw;line-height:.95;letter-spacing:-.015em}
+.h-m{font-family:var(--f-display);font-weight:600;font-size:1.9cqw;line-height:1.05}
+.lead{font-size:1.32cqw;line-height:1.5;max-width:36cqw;color:var(--tinta-2)}
+.body{font-size:1cqw;line-height:1.55;color:var(--tinta-2)}
+.mono{font-family:var(--f-mono)}
+
+/* cinema pages */
+.cine{background:var(--tinta);color:var(--crema)}
+.cine .run,.cine .folio,.cine .folio-l{color:rgba(253,242,230,.5)}
+.cine .lead,.cine .body{color:rgba(253,242,230,.78)}
+.cine::after{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:260px;opacity:.22;mix-blend-mode:overlay;pointer-events:none;z-index:8}
+.vignette::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.65) 100%);pointer-events:none;z-index:6}
+.letterbox{position:absolute;left:0;right:0;height:3.4cqw;background:#000;z-index:7}
+.letterbox.t{top:0}.letterbox.b{bottom:0}
+.flare{position:absolute;height:.35cqw;left:-10%;right:-10%;background:linear-gradient(90deg,transparent,rgba(255,170,90,.0) 15%,rgba(255,190,120,.85) 50%,rgba(255,170,90,0) 85%,transparent);filter:blur(.25cqw);mix-blend-mode:screen;z-index:4;pointer-events:none}
+.leak{position:absolute;border-radius:50%;filter:blur(6cqw);mix-blend-mode:screen;pointer-events:none;z-index:1}
+
+/* ---------- 01 cover ---------- */
+.cover{background:radial-gradient(ellipse at 62% 48%,#3a1606 0%,#1a0d07 38%,#0a0706 75%)}
+.cover .logo-hero{position:absolute;left:50%;top:47%;width:58cqw;transform:translate(-50%,-50%);z-index:3;filter:drop-shadow(0 2cqw 4cqw rgba(0,0,0,.55)) drop-shadow(0 0 5cqw rgba(250,96,17,.35))}
+.cover .credits{position:absolute;left:0;right:0;top:5.6cqw;text-align:center;font-family:var(--f-mono);font-size:.78cqw;letter-spacing:.5em;text-transform:uppercase;color:rgba(253,242,230,.7);z-index:9}
+.cover .title-band{position:absolute;left:5.2cqw;right:5.2cqw;bottom:5.8cqw;display:flex;justify-content:space-between;align-items:flex-end;z-index:9}
+.cover .title-band .t{font-family:var(--f-display);font-weight:600;font-size:2.2cqw;letter-spacing:.02em}
+.cover .title-band .t small{display:block;font-family:var(--f-mono);font-weight:400;font-size:.72cqw;letter-spacing:.3em;text-transform:uppercase;color:var(--naranja);margin-bottom:.6cqw}
+.cover .title-band .meta{font-family:var(--f-mono);font-size:.72cqw;letter-spacing:.22em;text-transform:uppercase;text-align:right;line-height:1.9;color:rgba(253,242,230,.6)}
+
+/* ---------- 02 index ---------- */
+.index-grid{position:absolute;left:5.2cqw;right:5.2cqw;top:21cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:0 4cqw}
+.index-item{display:grid;grid-template-columns:4.2cqw 1fr auto;align-items:baseline;padding:1.15cqw 0;border-top:1px solid rgba(22,17,14,.14)}
+.index-item .n{font-family:var(--f-mono);font-size:.78cqw;color:var(--naranja);letter-spacing:.1em}
+.index-item .t{font-family:var(--f-display);font-weight:600;font-size:1.55cqw}
+.index-item .p{font-family:var(--f-mono);font-size:.72cqw;color:var(--gris)}
+.index-pose{position:absolute;right:4cqw;bottom:-1cqw;width:17cqw;transform:rotate(4deg)}
+
+/* ---------- 03 essence ---------- */
+.ess{display:grid;grid-template-columns:1.1fr 1fr;height:100%}
+.ess .l{padding:8cqw 4cqw 5cqw 5.2cqw;display:flex;flex-direction:column;gap:2.2cqw}
+.ess .r{background:var(--naranja);position:relative;overflow:hidden}
+.ess .r .grid-paper{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.22) 1px,transparent 1px);background-size:2.2cqw 2.2cqw}
+.ess .r img{position:absolute;left:50%;bottom:-2cqw;width:30cqw;transform:translateX(-50%) rotate(-3deg);filter:drop-shadow(0 1.4cqw 1.6cqw rgba(0,0,0,.25))}
+.pills{display:flex;flex-wrap:wrap;gap:.7cqw}
+.pill{font-family:var(--f-display);font-weight:600;font-size:1.1cqw;padding:.55cqw 1.3cqw;border-radius:999px;border:.14cqw solid var(--tinta)}
+.pill.on{background:var(--tinta);color:var(--crema)}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw;margin-top:auto}
+.kv div{border-top:.16cqw solid var(--naranja);padding-top:1cqw}
+.kv b{display:block;font-family:var(--f-mono);font-size:.66cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--naranja);margin-bottom:.5cqw;font-weight:500}
+.kv span{font-size:.98cqw;line-height:1.45;color:var(--tinta-2)}
+
+/* ---------- 04 logo construction ---------- */
+.construct{position:absolute;left:5.2cqw;top:12.5cqw;width:56cqw;height:38cqw;background:var(--crema);display:grid;place-items:center;
+  background-image:linear-gradient(rgba(250,96,17,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(250,96,17,.12) 1px,transparent 1px);background-size:1.6cqw 1.6cqw}
+.construct .frame{position:relative;width:38cqw}
+.construct .frame img{width:100%}
+.construct .safe{position:absolute;inset:-3.4cqw;border:.1cqw dashed var(--naranja)}
+.construct .x{position:absolute;font-family:var(--f-mono);font-size:.7cqw;color:var(--naranja);background:var(--crema);padding:0 .3cqw}
+.construct .xbox{position:absolute;width:3.4cqw;height:3.4cqw;background:rgba(250,96,17,.18);border:.1cqw solid var(--naranja);display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;font-size:1cqw;color:var(--naranja)}
+.spec-col{position:absolute;right:5.2cqw;top:12.5cqw;width:26cqw;display:flex;flex-direction:column;gap:2cqw}
+.spec{border-top:1px solid rgba(22,17,14,.16);padding-top:1cqw;display:grid;gap:.5cqw}
+.spec b{font-family:var(--f-mono);font-size:.66cqw;letter-spacing:.18em;text-transform:uppercase;color:var(--naranja);font-weight:500}
+.spec .v{font-family:var(--f-display);font-weight:600;font-size:1.6cqw}
+.spec p{font-size:.92cqw;line-height:1.5;color:var(--tinta-2)}
+.minsizes{display:flex;align-items:flex-end;gap:1.6cqw}
+.minsizes figure{margin:0;display:grid;gap:.4cqw;justify-items:start}
+.minsizes figcaption{font-family:var(--f-mono);font-size:.6cqw;color:var(--gris)}
+
+/* ---------- 05 versions ---------- */
+.versions{position:absolute;left:5.2cqw;right:5.2cqw;top:12cqw;bottom:5cqw;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:1.2cqw}
+.vcard{position:relative;display:grid;place-items:center;padding:2cqw;overflow:hidden}
+.vcard img{max-height:100%;object-fit:contain}
+.vcard .cap{position:absolute;left:1.2cqw;bottom:1cqw;font-family:var(--f-mono);font-size:.62cqw;letter-spacing:.16em;text-transform:uppercase}
+.vcard .cap em{font-style:normal;opacity:.6;margin-left:.6cqw}
+.vcard.main{grid-row:span 2;background:var(--crema)}
+.vcard.main img{width:86%}
+.ico{width:12cqw;height:12cqw;border-radius:50%;background:var(--naranja);overflow:hidden;position:relative;box-shadow:0 0 0 .5cqw #fff}
+.ico img{position:absolute;width:118%;left:-4%;top:8%;max-width:none}
+
+/* ---------- 06 don'ts ---------- */
+.donts{position:absolute;left:5.2cqw;right:5.2cqw;top:12cqw;bottom:5cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:1.2cqw}
+.dont{position:relative;background:var(--crema);display:grid;place-items:center;overflow:hidden}
+.dont .stage{width:72%;display:grid;place-items:center;height:70%}
+.dont .stage img{max-height:100%;object-fit:contain}
+.dont .lbl{position:absolute;left:1.2cqw;right:1.2cqw;bottom:1cqw;display:flex;align-items:center;gap:.7cqw;font-family:var(--f-display);font-weight:600;font-size:1.05cqw}
+.dont .lbl i{flex:none;width:1.6cqw;height:1.6cqw;border-radius:50%;background:#E5242B;display:grid;place-items:center;color:#fff;font-style:normal;font-size:1cqw;font-family:var(--f-body);font-weight:700}
+.dont .slash{position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .1cqw),rgba(229,36,43,.55) calc(50% - .1cqw),rgba(229,36,43,.55) calc(50% + .1cqw),transparent calc(50% + .1cqw));pointer-events:none}
+
+/* ---------- 07 palette ---------- */
+.pal{position:absolute;left:0;right:0;top:12cqw;bottom:0;display:grid;grid-template-columns:2.2fr 1.3fr 1fr 1.05fr}
+.sw{position:relative;padding:2.2cqw 2cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:.4cqw}
+.sw .name{font-family:var(--f-display);font-weight:700;font-size:2.2cqw;line-height:1}
+.sw .role{font-family:var(--f-mono);font-size:.62cqw;letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-bottom:auto}
+.sw table{border-collapse:collapse;font-family:var(--f-mono);font-size:.74cqw;margin-top:1cqw}
+.sw td{padding:.18cqw 1.2cqw .18cqw 0;font-variant-numeric:tabular-nums}
+.sw td:first-child{opacity:.6}
+.sw .pct{position:absolute;top:2.2cqw;right:2cqw;font-family:var(--f-display);font-weight:600;font-size:3.4cqw;opacity:.9}
+
+/* ---------- 08 electric palette ---------- */
+.elec{position:absolute;left:5.2cqw;right:5.2cqw;top:14cqw;bottom:5cqw;display:grid;grid-template-columns:repeat(5,1fr);gap:1.2cqw}
+.chip{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:1.5cqw;overflow:hidden}
+.chip .nm{font-family:var(--f-display);font-weight:700;font-size:1.8cqw;line-height:1}
+.chip .codes{font-family:var(--f-mono);font-size:.7cqw;line-height:1.7;font-variant-numeric:tabular-nums}
+.chip .dot{width:4.2cqw;height:4.2cqw;border-radius:50%;background:var(--naranja);box-shadow:0 0 0 .4cqw #fff;align-self:flex-end}
+.chip .use{font-family:var(--f-mono);font-size:.6cqw;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+
+/* ---------- 09 type ---------- */
+.typo{position:absolute;left:5.2cqw;right:5.2cqw;top:11cqw;bottom:5cqw;display:grid;grid-template-columns:1.25fr 1fr;gap:4cqw}
+.specimen .big{font-family:var(--f-display);font-weight:700;font-size:15cqw;line-height:.8;color:var(--naranja);letter-spacing:-.03em}
+.specimen .alpha{font-family:var(--f-display);font-weight:500;font-size:1.9cqw;line-height:1.25;margin-top:1.6cqw;word-break:break-all}
+.weights{display:flex;gap:2cqw;margin-top:1.6cqw;font-family:var(--f-display);font-size:1.4cqw}
+.weights span small{display:block;font-family:var(--f-mono);font-size:.6cqw;color:var(--gris);letter-spacing:.14em;text-transform:uppercase}
+.tscale{display:grid;gap:1.3cqw;align-content:start}
+.trow{display:grid;grid-template-columns:7cqw 1fr;align-items:baseline;border-top:1px solid rgba(22,17,14,.14);padding-top:.9cqw}
+.trow .k{font-family:var(--f-mono);font-size:.62cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);line-height:1.6}
+
+/* ---------- 10 protagonist ---------- */
+.prot{background:radial-gradient(ellipse at 70% 55%,#4a1a05 0%,#1d0e07 45%,#0a0706 80%)}
+.prot .pose{position:absolute;right:6cqw;bottom:3.4cqw;height:46cqw;z-index:3;filter:drop-shadow(0 2cqw 3cqw rgba(0,0,0,.6)) drop-shadow(0 0 4cqw rgba(250,96,17,.3))}
+.prot .copy{position:absolute;left:6cqw;top:9.5cqw;width:50cqw;z-index:9;display:grid;gap:2cqw}
+.prot .copy .h-xl{color:var(--crema)}
+.prot .copy .h-xl em{font-style:normal;color:var(--naranja)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:1.4cqw 2.4cqw;margin-top:1cqw}
+.rules div{border-top:1px solid rgba(253,242,230,.2);padding-top:.8cqw;font-size:.92cqw;line-height:1.45;color:rgba(253,242,230,.78)}
+.rules b{display:block;font-family:var(--f-mono);font-size:.62cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja);margin-bottom:.35cqw;font-weight:500}
+
+/* ---------- 11 poses ---------- */
+.poses{position:absolute;left:5.2cqw;right:5.2cqw;top:11.5cqw;bottom:4.6cqw;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:1.1cqw}
+.pz{position:relative;overflow:hidden;display:grid;place-items:center;padding:1.4cqw 1.4cqw 3.2cqw}
+.pz img{position:absolute;left:1.2cqw;right:1.2cqw;top:1.2cqw;bottom:3.4cqw;width:calc(100% - 2.4cqw);height:calc(100% - 4.6cqw);object-fit:contain;filter:drop-shadow(0 .8cqw 1cqw rgba(0,0,0,.18))}
+.pz .cap{position:absolute;left:1.1cqw;right:1.1cqw;bottom:.9cqw;display:flex;justify-content:space-between;align-items:baseline}
+.pz .cap b{font-family:var(--f-display);font-weight:600;font-size:1.05cqw}
+.pz .cap span{font-family:var(--f-mono);font-size:.6cqw;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+
+/* textures (shared) */
+.t-halftone{background-color:var(--azul);background-image:radial-gradient(circle,rgba(255,255,255,.28) 22%,transparent 24%);background-size:1.1cqw 1.1cqw}
+.t-grid{background-color:var(--rosa);background-image:linear-gradient(rgba(255,255,255,.35) .08cqw,transparent .08cqw),linear-gradient(90deg,rgba(255,255,255,.35) .08cqw,transparent .08cqw);background-size:1.8cqw 1.8cqw}
+.t-lima{background-color:var(--lima);background-image:repeating-radial-gradient(circle at 20% 120%,rgba(0,0,0,.0) 0 1.6cqw,rgba(0,0,0,.06) 1.6cqw 1.75cqw)}
+.t-stripes{background-color:var(--violeta);background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,.12) 0 1cqw,transparent 1cqw 2cqw)}
+.t-cian{background:radial-gradient(circle at 30% 20%,#7cf0ff 0%,var(--cian) 35%,#0077ff 100%)}
+.t-kraft{background-color:var(--kraft);background-image:var(--grain),radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.18),transparent 60%);background-size:200px,100% 100%;background-blend-mode:multiply,normal}
+.t-lined{background-color:#fffdf8;background-image:linear-gradient(90deg,transparent 3.6cqw,rgba(229,36,43,.55) 3.6cqw,rgba(229,36,43,.55) 3.72cqw,transparent 3.72cqw),repeating-linear-gradient(transparent 0 1.7cqw,rgba(46,43,255,.22) 1.7cqw 1.78cqw)}
+.t-noche{background:radial-gradient(circle at 50% 55%,rgba(250,96,17,.55) 0%,rgba(250,96,17,.1) 35%,transparent 60%),#0c0807}
+.t-confetti{background-color:var(--crema);background-image:radial-gradient(circle,var(--naranja) 16%,transparent 18%),radial-gradient(circle,var(--azul) 12%,transparent 14%),radial-gradient(circle,var(--rosa) 12%,transparent 14%);background-size:3.1cqw 3.1cqw,4.3cqw 4.3cqw,5.7cqw 5.7cqw;background-position:0 0,1.3cqw 2cqw,2.6cqw .8cqw}
+.t-naranja{background-color:var(--naranja);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 .9cqw,transparent .9cqw 1.8cqw)}
+.grainy{position:relative}
+.grainy::after{content:"";position:absolute;inset:0;background-image:var(--grain);background-size:220px;opacity:.28;mix-blend-mode:overlay;pointer-events:none}
+
+/* ---------- 12 logo on electric ---------- */
+.onbg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr}
+.tile{position:relative;display:grid;place-items:center;overflow:hidden}
+.tile img{width:78%;position:relative;z-index:2;filter:drop-shadow(0 .9cqw 1.2cqw rgba(0,0,0,.28))}
+.tile .tag{position:absolute;left:1.2cqw;bottom:1cqw;z-index:3;font-family:var(--f-mono);font-size:.6cqw;letter-spacing:.16em;text-transform:uppercase;padding:.35cqw .7cqw;background:rgba(0,0,0,.55);color:#fff;border-radius:999px}
+.tile.onbg-title{background:var(--tinta);color:var(--crema);place-items:start;align-content:end;gap:1cqw;padding:2.4cqw 2.4cqw 2.4cqw 5.2cqw}
+
+/* ---------- 13 textures ---------- */
+.tex{position:absolute;left:5.2cqw;right:5.2cqw;top:12cqw;bottom:5cqw;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:1.1cqw}
+.tx{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:1.2cqw}
+.tx .lab{position:relative;z-index:2;background:var(--papel);color:var(--tinta);align-self:flex-start;padding:.6cqw .9cqw;display:grid;gap:.15cqw}
+.tx .lab b{font-family:var(--f-display);font-weight:600;font-size:1.05cqw}
+.tx .lab span{font-family:var(--f-mono);font-size:.6cqw;letter-spacing:.12em;text-transform:uppercase;color:var(--gris)}
+.tx img{position:absolute;right:-1cqw;top:1cqw;height:72%;z-index:1;filter:drop-shadow(0 .8cqw 1cqw rgba(0,0,0,.25))}
+
+/* ---------- 14 instagram ---------- */
+.ig{background:radial-gradient(ellipse at 50% 120%,#5a2208 0%,#1e0f08 45%,#0a0706 80%)}
+.ig .head{position:absolute;left:5.2cqw;top:5cqw;z-index:9;display:grid;gap:.8cqw;width:24cqw}
+.ig .head .h-l{color:var(--crema)}
+.ig .handle{font-family:var(--f-mono);font-size:1cqw;color:var(--naranja)}
+.phones{position:absolute;left:26cqw;right:2cqw;top:3.2cqw;bottom:2cqw;display:flex;justify-content:center;align-items:center;gap:2.2cqw;z-index:3}
+.phone{position:relative;width:18.5cqw;aspect-ratio:9/19.5;border-radius:3.1cqw;padding:.55cqw;flex:none;
+  background:linear-gradient(140deg,#8d8a86 0%,#3d3b39 18%,#1d1c1b 45%,#575451 70%,#a9a6a1 100%);
+  box-shadow:0 0 0 .08cqw #000,0 3cqw 5cqw -1cqw rgba(0,0,0,.85),0 0 6cqw -2cqw rgba(250,96,17,.45)}
+.phone.center{width:20.5cqw;transform:translateY(-.4cqw)}
+.phone.l{transform:rotate(-5deg) translateY(1.4cqw)}
+.phone.r{transform:rotate(5deg) translateY(1.4cqw)}
+.phone::before{content:"";position:absolute;left:-.22cqw;top:18%;width:.22cqw;height:6%;background:#2a2928;border-radius:.2cqw 0 0 .2cqw;box-shadow:0 3.2cqw 0 #2a2928,0 5.6cqw 0 #2a2928}
+.phone::after{content:"";position:absolute;right:-.22cqw;top:26%;width:.22cqw;height:10%;background:#2a2928;border-radius:0 .2cqw .2cqw 0}
+.screen{position:relative;width:100%;height:100%;border-radius:2.6cqw;overflow:hidden;background:#fff;container-type:inline-size;font-family:-apple-system,"SF Pro Text","Instrument Sans",Arial,sans-serif;color:#000}
+.screen .glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,0) 32%);pointer-events:none;z-index:20}
+.island{position:absolute;top:2.4cqw;left:50%;transform:translateX(-50%);width:31cqw;height:9cqw;background:#000;border-radius:5cqw;z-index:15}
+.sbar{height:14cqw;display:flex;justify-content:space-between;align-items:center;padding:2cqw 8cqw 0 9cqw;font-weight:600;font-size:4.1cqw}
+.sbar .icons{display:flex;gap:1.4cqw;align-items:center}
+.sbar svg{height:3.2cqw;width:auto}
+.ig-top{display:flex;align-items:center;justify-content:space-between;padding:0 4cqw;height:11cqw}
+.ig-top .u{font-weight:700;font-size:5cqw;display:flex;align-items:center;gap:1cqw}
+.ig-top svg{width:6cqw;height:6cqw}
+.prof{display:grid;grid-template-columns:auto 1fr;gap:5cqw;align-items:center;padding:1cqw 4cqw 2cqw}
+.av{width:22cqw;height:22cqw;border-radius:50%;padding:.9cqw;background:conic-gradient(from 200deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}
+.av div{width:100%;height:100%;border-radius:50%;border:.9cqw solid #fff;background:var(--naranja);overflow:hidden;position:relative}
+.av img{position:absolute;width:125%;max-width:none;left:-6%;top:10%}
+.stats{display:flex;justify-content:space-between;text-align:center}
+.stats b{display:block;font-size:4.4cqw}
+.stats span{font-size:3.4cqw}
+.bio{padding:0 4cqw;font-size:3.4cqw;line-height:1.35}
+.bio b{font-size:3.5cqw}
+.bio .cat{color:#737373}
+.bio a{color:#00376b;text-decoration:none;font-weight:600}
+.ig-btns{display:grid;grid-template-columns:1fr 1fr auto;gap:1.6cqw;padding:3cqw 4cqw 2cqw}
+.ig-btns span{background:#efefef;border-radius:2.2cqw;text-align:center;font-weight:600;font-size:3.5cqw;padding:2cqw 2.6cqw}
+.ig-btns span.f{background:#0095f6;color:#fff}
+.hl{display:flex;gap:3.6cqw;padding:2cqw 4cqw 3cqw;overflow:hidden}
+.hl div{flex:none;text-align:center;font-size:3cqw;display:grid;gap:1.2cqw;justify-items:center}
+.hl i{width:15cqw;height:15cqw;border-radius:50%;border:.5cqw solid #dbdbdb;padding:.7cqw;display:block}
+.hl i span{display:block;width:100%;height:100%;border-radius:50%;background-size:cover;background-position:center}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:.3cqw solid #efefef}
+.tabs span{display:grid;place-items:center;height:10cqw}
+.tabs span.on{border-bottom:.5cqw solid #000}
+.tabs svg{width:5.4cqw;height:5.4cqw}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:.5cqw}
+.feed div{aspect-ratio:4/5;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.feed div img{position:absolute;left:50%;bottom:-4%;height:92%;transform:translateX(-50%);max-width:none}
+.feed div p{position:absolute;left:3cqw;top:3cqw;right:3cqw;font-family:var(--f-display);font-weight:700;font-size:4.2cqw;line-height:.95;color:#fff;z-index:2}
+/* story */
+.story{position:absolute;inset:0;overflow:hidden}
+.story .bars{position:absolute;top:13cqw;left:3cqw;right:3cqw;display:flex;gap:1cqw;z-index:4}
+.story .bars span{flex:1;height:.7cqw;border-radius:1cqw;background:rgba(255,255,255,.45)}
+.story .bars span.on{background:#fff}
+.story .who{position:absolute;top:16.5cqw;left:3.5cqw;right:3.5cqw;display:flex;align-items:center;gap:2cqw;color:#fff;font-size:3.6cqw;font-weight:600;z-index:4}
+.story .who i{width:8.5cqw;height:8.5cqw;border-radius:50%;background:var(--naranja);overflow:hidden;position:relative;border:.4cqw solid #fff}
+.story .who i img{position:absolute;width:130%;max-width:none;left:-8%;top:10%}
+.story .who small{opacity:.75;font-weight:400}
+.story .big{position:absolute;left:6cqw;right:6cqw;top:30cqw;font-family:var(--f-display);font-weight:700;font-size:15cqw;line-height:.86;color:#fff;letter-spacing:-.02em;z-index:3;text-shadow:0 1cqw 0 var(--naranja-hondo)}
+.story .sticker{position:absolute;right:6cqw;top:74cqw;transform:rotate(8deg);background:var(--lima);color:var(--tinta);font-family:var(--f-display);font-weight:700;font-size:5cqw;padding:2cqw 4cqw;border-radius:3cqw;z-index:4;box-shadow:0 0 0 1cqw #fff}
+.story .art{position:absolute;left:50%;bottom:16cqw;height:92cqw;transform:translateX(-50%);max-width:none;z-index:2}
+.story .reply{position:absolute;left:4cqw;right:4cqw;bottom:6cqw;display:flex;gap:3cqw;align-items:center;z-index:4}
+.story .reply span{flex:1;border:.4cqw solid rgba(255,255,255,.85);border-radius:10cqw;color:#fff;font-size:3.6cqw;padding:3cqw 5cqw}
+.story .reply svg{width:7cqw;height:7cqw}
+/* post */
+.post-top{display:flex;align-items:center;gap:2.4cqw;padding:2cqw 4cqw}
+.post-top i{width:9cqw;height:9cqw;border-radius:50%;background:var(--naranja);overflow:hidden;position:relative;box-shadow:0 0 0 .5cqw #fff,0 0 0 1cqw #d62976}
+.post-top i img{position:absolute;width:130%;max-width:none;left:-8%;top:10%}
+.post-top b{font-size:3.6cqw;display:block}
+.post-top small{font-size:3cqw;color:#737373}
+.post-img{aspect-ratio:4/5;background-size:cover;background-position:center}
+.post-actions{display:flex;justify-content:space-between;padding:3cqw 4cqw 1.5cqw}
+.post-actions div{display:flex;gap:4cqw}
+.post-actions svg{width:6.6cqw;height:6.6cqw}
+.post-txt{padding:0 4cqw;font-size:3.4cqw;line-height:1.4}
+.post-txt .muted{color:#737373}
+.ig-note{position:absolute;left:5.2cqw;bottom:4.6cqw;z-index:9;width:20cqw;font-size:.82cqw;line-height:1.5;color:rgba(253,242,230,.6)}
+.ig-specs{position:absolute;left:5.2cqw;top:20cqw;z-index:9;width:19cqw;display:grid;gap:1.2cqw}
+.ig-specs div{border-top:1px solid rgba(253,242,230,.18);padding-top:.7cqw;font-size:.86cqw;line-height:1.45;color:rgba(253,242,230,.78)}
+.ig-specs b{display:block;font-family:var(--f-mono);font-size:.6cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--naranja);margin-bottom:.25cqw;font-weight:500}
+
+/* ---------- mockups ---------- */
+.full{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mk-hero .full{filter:saturate(1.05) contrast(1.06)}
+.grade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,7,6,.0) 50%,rgba(10,7,6,.75) 100%);z-index:2}
+.slate{position:absolute;left:5.2cqw;bottom:5.4cqw;z-index:9;display:grid;gap:.6cqw;color:var(--crema)}
+.slate .scene{font-family:var(--f-mono);font-size:.72cqw;letter-spacing:.3em;text-transform:uppercase;color:var(--naranja)}
+.slate .h-l{color:#fff}
+.subtitle{position:absolute;left:50%;bottom:5.2cqw;transform:translateX(-50%);z-index:9;font-family:var(--f-body);font-size:1.15cqw;color:#fff;background:rgba(0,0,0,.45);padding:.3cqw .9cqw;white-space:nowrap}
+.tc{position:absolute;right:5.2cqw;bottom:5.4cqw;z-index:9;font-family:var(--f-mono);font-size:.72cqw;letter-spacing:.2em;color:rgba(253,242,230,.75);text-align:right;line-height:1.8}
+.rec{position:absolute;right:5.2cqw;top:5.2cqw;z-index:9;font-family:var(--f-mono);font-size:.72cqw;letter-spacing:.2em;color:#fff;display:flex;align-items:center;gap:.6cqw}
+.rec i{width:.7cqw;height:.7cqw;border-radius:50%;background:#ff2b2b;box-shadow:0 0 .8cqw #ff2b2b}
+.mk-grid{position:absolute;inset:0;display:grid;gap:.5cqw;background:#000}
+.mk-grid.a{grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr}
+.mk-grid.a .m1{grid-row:span 2}
+.mk-grid.b{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.mk-grid.b .m1{grid-row:span 2}
+.mk{position:relative;overflow:hidden}
+.mk img{width:100%;height:100%;object-fit:cover}
+.mk .lb{position:absolute;left:1.4cqw;bottom:1.3cqw;z-index:3;display:grid;gap:.25cqw;color:#fff}
+.mk .lb small{font-family:var(--f-mono);font-size:.6cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--naranja)}
+.mk .lb b{font-family:var(--f-display);font-weight:600;font-size:1.5cqw}
+.mk::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.6));z-index:2}
+
+/* ---------- end ---------- */
+.end{background:radial-gradient(ellipse at 50% 40%,#3b1606 0%,#140b07 50%,#080605 85%)}
+.end .roll{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:9;display:grid;gap:2.4cqw;justify-items:center}
+.end .roll img{width:26cqw;filter:drop-shadow(0 0 3cqw rgba(250,96,17,.35))}
+.end .credits-list{display:grid;grid-template-columns:auto auto;gap:.7cqw 2.4cqw;font-family:var(--f-mono);font-size:.78cqw;letter-spacing:.2em;text-transform:uppercase}
+.end .credits-list span:nth-child(odd){text-align:right;color:rgba(253,242,230,.5)}
+.end .credits-list span:nth-child(even){text-align:left;color:var(--crema)}
+.end .ig-big{font-family:var(--f-display);font-weight:600;font-size:2.4cqw;color:var(--naranja)}
+
+
+/* ---------- stickers ---------- */
+.stk{background-color:var(--crema);background-image:linear-gradient(rgba(250,96,17,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(250,96,17,.1) 1px,transparent 1px);background-size:1.8cqw 1.8cqw}
+.stk-copy{position:absolute;left:5.2cqw;top:8cqw;width:22cqw;display:grid;gap:1.4cqw;z-index:3}
+.stk-spec{font-size:.7cqw;letter-spacing:.14em;color:var(--gris);line-height:1.8}
+.sheet{position:absolute;left:30cqw;right:4.4cqw;top:5cqw;bottom:4.4cqw;background:#fff;border-radius:1.6cqw;transform:rotate(-1.6deg);
+  box-shadow:0 .2cqw .4cqw rgba(0,0,0,.08),0 2.4cqw 4cqw -1cqw rgba(80,40,10,.35);padding:2.4cqw 2.4cqw 3.4cqw;overflow:hidden}
+.sheet::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 42%,rgba(255,255,255,0) 54%);pointer-events:none}
+.sheet-grid{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:1cqw;height:100%}
+.sk{position:relative;display:grid;place-items:center;min-height:0;transform:rotate(var(--r,0deg));transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.sk > img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 .35cqw .5cqw rgba(0,0,0,.18))}
+.sk:hover{transform:rotate(calc(var(--r,0deg) * -1)) scale(1.12)}
+.sk-ico{width:9.5cqw;height:9.5cqw;box-shadow:0 0 0 .45cqw #fff,0 .5cqw .9cqw rgba(0,0,0,.2)}
+.tsk{font-family:var(--f-display);font-weight:700;font-size:1.5cqw;line-height:1;text-align:center;padding:1cqw 1.4cqw;border-radius:1.2cqw;
+  box-shadow:0 0 0 .45cqw #fff,0 .5cqw .9cqw rgba(0,0,0,.2)}
+.tsk small{font-size:.8cqw;font-weight:500;letter-spacing:.04em}
+.tsk.round{border-radius:50%;width:9cqw;height:9cqw;display:grid;place-items:center;font-size:1.05cqw;padding:0}
+.star{width:7cqw;height:7cqw;background:var(--naranja);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  filter:drop-shadow(.3cqw 0 0 #fff) drop-shadow(-.3cqw 0 0 #fff) drop-shadow(0 .3cqw 0 #fff) drop-shadow(0 -.3cqw 0 #fff)}
+.sk:has(.star){filter:drop-shadow(0 .5cqw .7cqw rgba(0,0,0,.2))}
+.sheet-foot{position:absolute;left:2.4cqw;bottom:1.2cqw;font-size:.6cqw;letter-spacing:.2em;color:var(--gris)}
+
+/* ---------- seasonal ---------- */
+.season{position:absolute;left:5.2cqw;right:5.2cqw;top:11.5cqw;bottom:4.6cqw;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:1.1cqw}
+.sea{position:relative;overflow:hidden;display:grid;place-items:center}
+.sea img{width:72%;position:relative;z-index:2;filter:drop-shadow(0 .8cqw 1.2cqw rgba(0,0,0,.25))}
+.sea-tag{position:absolute;left:1.1cqw;bottom:1cqw;z-index:3;background:rgba(255,255,255,.92);color:var(--tinta);padding:.5cqw .8cqw;font-family:var(--f-mono);font-size:.6cqw;letter-spacing:.08em;display:grid;gap:.15cqw}
+.sea-tag b{font-family:var(--f-display);font-weight:600;font-size:1cqw;letter-spacing:0}
+.trend{position:absolute;right:1.1cqw;top:1cqw;z-index:3;background:var(--tinta);color:var(--crema);font-family:var(--f-mono);font-size:.6cqw;letter-spacing:.14em;text-transform:uppercase;padding:.4cqw .8cqw;border-radius:999px}
+.sky{background:linear-gradient(180deg,#3E9BEA 0%,#6EC1F7 50%,#CFEBFF 100%)}
+.cl{position:absolute;background:#fff;border-radius:50%;filter:blur(.8cqw);opacity:.9;z-index:1}
+.c1{width:14cqw;height:4cqw;left:-3cqw;top:62%}.c2{width:8cqw;height:3.4cqw;left:3cqw;top:57%}
+.c3{width:13cqw;height:3.6cqw;right:-3cqw;top:14%}.c4{width:7cqw;height:3cqw;right:4cqw;top:10%}
+
+/* ---------- devices ---------- */
+.dev-copy{position:absolute;left:5.2cqw;top:8cqw;width:22cqw;display:grid;gap:1.4cqw;z-index:9}
+.dev-copy .h-l{color:var(--crema)}
+.dev-spec{font-size:.7cqw;letter-spacing:.14em;color:rgba(253,242,230,.6);line-height:1.8}
+.devices{position:absolute;left:29cqw;right:4cqw;top:6cqw;bottom:4cqw;display:flex;align-items:center;justify-content:center;gap:2.4cqw;z-index:3}
+.macbook{width:36cqw;flex:none;position:relative}
+.mb-screen{position:relative;aspect-ratio:16/10;background:#0b0b0c;border-radius:1.4cqw 1.4cqw 0 0;padding:1cqw 1cqw 1.4cqw;box-shadow:0 0 0 .14cqw #3a3a3c,0 3cqw 5cqw -1cqw rgba(0,0,0,.8);overflow:hidden}
+.mb-screen img{width:100%;height:100%;object-fit:cover;border-radius:.3cqw}
+.mb-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:6cqw;height:1cqw;background:#0b0b0c;border-radius:0 0 .5cqw .5cqw}
+.mb-screen .glare{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.12),rgba(255,255,255,0) 35%);pointer-events:none}
+.mb-base{height:1.3cqw;margin:0 -3.2cqw;background:linear-gradient(180deg,#d8d8da 0%,#a9a9ad 60%,#6e6e72 100%);border-radius:0 0 1.6cqw 1.6cqw;position:relative}
+.mb-base::before{content:"";position:absolute;left:50%;top:0;transform:translateX(-50%);width:7cqw;height:.5cqw;background:#9a9a9e;border-radius:0 0 .6cqw .6cqw}
+.phone.dev-phone{width:11.6cqw;border-radius:2.3cqw;padding:.4cqw}
+.dev-phone .screen{border-radius:1.95cqw}
+.dev-phone .wp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lock{position:absolute;left:0;right:0;top:16cqw;text-align:center;color:#fff;font-family:-apple-system,"SF Pro Display","Instrument Sans",sans-serif;font-weight:600;font-size:22cqw;line-height:1;z-index:5;text-shadow:0 .5cqw 2cqw rgba(0,0,0,.15)}
+.lock small{display:block;font-size:4.2cqw;font-weight:600;margin-bottom:1cqw}
+.mk-grid.c{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+
+/* ---------- progress ---------- */
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:linear-gradient(90deg,var(--naranja),var(--lima));z-index:60}
+.counter{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;opacity:.7;font-variant-numeric:tabular-nums}
+
+/* ---------- motion (screen only, respects reduced motion) ---------- */
+@media screen and (prefers-reduced-motion:no-preference){
+  html.anim .page .rv{transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.9,.2,1.05);transition-delay:calc(var(--i,0) * 70ms)}
+  html.anim .page:not(.in) .rv{opacity:0;translate:0 2.4cqw}
+  html.anim .page:not(.in) .sk.rv{translate:0 0;scale:.4}
+  html.anim .page .sk.rv{transition:opacity .5s ease,scale .7s cubic-bezier(.3,1.3,.5,1),transform .25s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(var(--i,0) * 60ms)}
+  html.anim .page:not(.in) .sw.rv{translate:0 100%}
+  html.anim .page.in .cover-logo{animation:dropIn 1.4s cubic-bezier(.2,1.5,.4,1) both,floaty 6s ease-in-out 1.4s infinite}
+  .leak{animation:breathe 7s ease-in-out infinite alternate}
+  .prot .pose{animation:sway 5s ease-in-out infinite;transform-origin:50% 100%}
+  .pz img{animation:bob 3.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * -0.45s)}
+  .pz:hover img{animation:hop .6s cubic-bezier(.3,1.6,.5,1)}
+  .phones,.devices{animation:floaty 7s ease-in-out infinite}
+  .story .sticker{animation:pulse 1.6s ease-in-out infinite}
+  .mk-hero .full{animation:kenburns 22s ease-in-out infinite alternate}
+  .mk img{transition:scale 1.2s cubic-bezier(.2,.8,.2,1)}
+  .mk:hover img{scale:1.06}
+  .tile img,.sea img{transition:scale .5s cubic-bezier(.3,1.5,.5,1)}
+  .tile:hover img,.sea:hover img{scale:1.07}
+  .cl{animation:drift 14s ease-in-out infinite alternate}
+  .c2,.c4{animation-duration:10s;animation-direction:alternate-reverse}
+  .end .roll img{animation:floaty 6s ease-in-out infinite}
+  .index-pose{animation:fly 6s ease-in-out infinite}
+  .ess .r img{animation:bob 4.5s ease-in-out infinite}
+}
+@keyframes dropIn{0%{opacity:0;translate:0 -18cqw;scale:.6}60%{opacity:1}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -1.1cqw}}
+@keyframes breathe{from{opacity:.55}to{opacity:1}}
+@keyframes sway{0%,100%{rotate:-1.6deg;translate:0 0}50%{rotate:1.6deg;translate:0 -.8cqw}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -.6cqw}}
+@keyframes hop{0%{translate:0 0}40%{translate:0 -2cqw;rotate:-4deg}100%{translate:0 0;rotate:0deg}}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.12}}
+@keyframes kenburns{from{scale:1}to{scale:1.09}}
+@keyframes drift{from{translate:-2cqw 0}to{translate:2cqw 0}}
+@keyframes fly{0%,100%{translate:0 0;rotate:0deg}50%{translate:-1cqw -1.4cqw;rotate:-3deg}}
+@media print{
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .progress,.counter{display:none !important}
+}
+
+/* ---------- print / PDF ---------- */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{background:#fff !important;padding:0 !important;margin:0 !important}
+  .toolbar{display:none !important}
+  .deck{max-width:none;gap:0;display:block}
+  .page{width:1920px;height:1080px;aspect-ratio:auto;box-shadow:none;break-after:page;page-break-after:always;break-inside:avoid}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn-pdf{transition:transform .15s ease,box-shadow .15s ease}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="toolbar">
+  <div class="brand"><i></i>Manantial · Manual de Marca · v1.0</div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <span class="counter" id="counter">01 / 23</span>
+    <span class="tip">En el diálogo elegí “Guardar como PDF”</span>
+    <button class="btn-pdf" id="btn-pdf" type="button" aria-label="Exportar el manual a PDF">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      EXPORTAR A PDF
+    </button>
+  </div>
+</header>
+
+<main class="deck">
+
+<!-- 01 PORTADA -->
+<section class="page cine cover vignette" id="p01">
+  <div class="letterbox t"></div><div class="letterbox b"></div>
+  <div class="leak" style="width:40cqw;height:30cqw;left:44cqw;top:12cqw;background:rgba(250,96,17,.55)"></div>
+  <div class="leak" style="width:22cqw;height:18cqw;left:8cqw;top:30cqw;background:rgba(123,43,255,.25)"></div>
+  <p class="credits">Manantial Creaciones presenta</p>
+  <img class="logo-hero cover-logo" src="web/logo.webp" alt="Logo Manantial: la chica corriendo con su laptop junto a la palabra MANANTIAL.">
+  <div class="title-band">
+    <div class="t"><small>Brand Guidelines</small>Manual de Marca</div>
+    <div class="meta">Papelería creativa<br>@manantial_creaciones<br>Edición 01 · 2026</div>
+  </div>
+</section>
+
+<!-- 02 ÍNDICE -->
+<section class="page" id="p02">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>Índice</span></div>
+  <div class="pad">
+    <p class="eyebrow" style="margin-top:3cqw">Contenido</p>
+    <h2 class="h-l" style="margin-top:1cqw">Todo lo que hace<br>a Manantial.</h2>
+  </div>
+  <div class="index-grid">
+    <div>
+      <div class="index-item"><span class="n">01</span><span class="t">Esencia</span><span class="p">03</span></div>
+      <div class="index-item"><span class="n">02</span><span class="t">Logo principal</span><span class="p">04</span></div>
+      <div class="index-item"><span class="n">03</span><span class="t">Versiones</span><span class="p">05</span></div>
+      <div class="index-item"><span class="n">04</span><span class="t">Usos incorrectos</span><span class="p">06</span></div>
+      <div class="index-item"><span class="n">05</span><span class="t">Paleta principal</span><span class="p">07</span></div>
+      <div class="index-item"><span class="n">06</span><span class="t">Paleta eléctrica</span><span class="p">08</span></div>
+    </div>
+    <div>
+      <div class="index-item"><span class="n">07</span><span class="t">Tipografía</span><span class="p">09</span></div>
+      <div class="index-item"><span class="n">08</span><span class="t">La protagonista</span><span class="p">10</span></div>
+      <div class="index-item"><span class="n">09</span><span class="t">Poses</span><span class="p">11</span></div>
+      <div class="index-item"><span class="n">10</span><span class="t">Stickers</span><span class="p">12</span></div>
+      <div class="index-item"><span class="n">11</span><span class="t">Logo sobre color</span><span class="p">13</span></div>
+      <div class="index-item"><span class="n">12</span><span class="t">Colores de temporada</span><span class="p">14</span></div>
+    </div>
+    <div>
+      <div class="index-item"><span class="n">13</span><span class="t">Texturas</span><span class="p">15</span></div>
+      <div class="index-item"><span class="n">14</span><span class="t">Instagram</span><span class="p">16</span></div>
+      <div class="index-item"><span class="n">15</span><span class="t">Fondos de pantalla</span><span class="p">17</span></div>
+      <div class="index-item"><span class="n">16</span><span class="t">Mockups</span><span class="p">18</span></div>
+      <div class="index-item"><span class="n">17</span><span class="t">Créditos</span><span class="p">23</span></div>
+    </div>
+  </div>
+  <img class="index-pose" src="web/pose-avion.webp" alt="">
+  <div class="folio"></div>
+</section>
+
+<!-- 03 ESENCIA -->
+<section class="page" id="p03">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>01 · Esencia</span></div>
+  <div class="ess">
+    <div class="l">
+      <p class="eyebrow">01 · Esencia de marca</p>
+      <h2 class="h-l">De una compu<br>brota todo<br>lo que se imprime.</h2>
+      <p class="lead">Manantial es una papelería creativa: etiquetas, tarjetas, stickers y packaging para emprendimientos que quieren verse tan bien como lo que venden. La protagonista corre con su laptop en alto porque así se trabaja acá, con alegría y siempre en movimiento.</p>
+      <div class="pills">
+        <span class="pill on">Alegre</span><span class="pill">Cálida</span><span class="pill">Creativa</span><span class="pill">Prolija</span><span class="pill">Hecha a mano</span>
+      </div>
+      <div class="kv">
+        <div><b>Qué hacemos</b><span>Diseño y papelería personalizada para marcas chicas y regalos.</span></div>
+        <div><b>Para quién</b><span>Emprendedoras, tiendas, cafés y panaderías que venden por Instagram.</span></div>
+        <div><b>Cómo sonamos</b><span>Cercana, de vos, con humor. Nunca solemne, nunca infantil.</span></div>
+      </div>
+    </div>
+    <div class="r"><div class="grid-paper"></div><img src="web/pose-laptop.webp" alt="La protagonista trabajando con la laptop sentada en un banquito"></div>
+  </div>
+  <div class="folio" style="color:#fff"></div>
+</section>
+
+<!-- 04 LOGO PRINCIPAL -->
+<section class="page" id="p04">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>02 · Logo principal</span></div>
+  <div class="pad"><p class="eyebrow" style="margin-top:2.4cqw">02 · Logo principal</p><h2 class="h-m" style="margin-top:.6cqw">Construcción y área de resguardo</h2></div>
+  <div class="construct">
+    <div class="frame">
+      <img src="web/logo.webp" alt="Logo principal">
+      <div class="safe"></div>
+      <div class="xbox" style="left:-3.4cqw;top:-3.4cqw">x</div>
+      <div class="xbox" style="right:-3.4cqw;bottom:-3.4cqw">x</div>
+      <span class="x" style="left:50%;top:-4.3cqw;transform:translateX(-50%)">x = altura de la “M”</span>
+    </div>
+  </div>
+  <div class="spec-col">
+    <div class="spec"><b>Tipo de marca</b><span class="v">Combinada con mascota</span><p>La chica y la palabra funcionan juntas. El borde blanco troquelado las une como un único sticker: es parte del logo, no un efecto.</p></div>
+    <div class="spec"><b>Área de resguardo</b><span class="v">1 x por lado</span><p>Ningún texto, borde o imagen entra en el espacio marcado. La medida x es la altura de la letra M.</p></div>
+    <div class="spec"><b>Tamaño mínimo</b>
+      <div class="minsizes">
+        <figure><img src="web/logo.webp" alt="" style="width:9cqw"><figcaption>Digital 160 px · Impreso 35 mm</figcaption></figure>
+        <figure><div class="ico" style="width:3.4cqw;height:3.4cqw;box-shadow:0 0 0 .2cqw #fff,0 0 0 .3cqw #eee"><img src="web/pose-avatar.webp" alt=""></div><figcaption>Ícono 32 px · 10 mm</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="folio"></div>
+</section>
+
+<!-- 05 VERSIONES -->
+<section class="page" id="p05">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>03 · Versiones</span></div>
+  <div class="pad"><p class="eyebrow" style="margin-top:2.4cqw">03 · Versiones</p><h2 class="h-m" style="margin-top:.6cqw">Una marca, seis formas de aparecer</h2></div>
+  <div class="versions">
+    <div class="vcard main"><img src="web/logo.webp" alt="Versión principal a color"><span class="cap">Principal<em>Uso preferente</em></span></div>
+    <div class="vcard" style="background:var(--naranja)"><img src="web/logo-1c-blanco.webp" alt="Versión una tinta blanca" style="width:92%"><span class="cap" style="color:#fff">Una tinta · blanco<em>Sobre naranja</em></span></div>
+    <div class="vcard" style="background:#fff;box-shadow:inset 0 0 0 1px #eee"><img src="web/logo-1c-negro.webp" alt="Versión una tinta negra" style="width:92%"><span class="cap">Una tinta · negro<em>Sellos, fax, grabado</em></span></div>
+    <div class="vcard" style="background:var(--crema)"><img src="web/logo-1c-naranja.webp" alt="Versión una tinta naranja" style="width:92%"><span class="cap">Una tinta · naranja<em>Serigrafía, hot stamping</em></span></div>
+    <div class="vcard" style="background:var(--tinta)"><div class="ico"><img src="web/pose-avatar.webp" alt="Ícono con la protagonista saludando"></div><span class="cap" style="color:var(--crema)">Ícono<em>Avatar · favicon</em></span></div>
+  </div>
+  <div class="folio"></div>
+</section>
+
+<!-- 06 USOS INCORRECTOS -->
+<section class="page" id="p06">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>04 · Usos incorrectos</span></div>
+  <div class="pad"><p class="eyebrow" style="margin-top:2.4cqw">04 · Usos incorrectos</p><h2 class="h-m" style="margin-top:.6cqw">Lo que nunca le hacemos al logo</h2></div>
+  <div class="donts">
+    <div class="dont"><div class="stage"><img src="web/logo.webp" alt="" style="transform:scaleX(1.45) scaleY(.8)"></div><div class="slash"></div><div class="lbl"><i>×</i>No deformar ni estirar</div></div>
+    <div class="dont"><div class="stage"><img src="web/logo.webp" alt="" style="transform:rotate(-16deg)"></div><div class="slash"></div><div class="lbl"><i>×</i>No rotar</div></div>
+    <div class="dont"><div class="stage"><img src="web/logo.webp" alt="" style="filter:hue-rotate(150deg) saturate(1.4)"></div><div class="slash"></div><div class="lbl"><i>×</i>No cambiar los colores</div></div>
+    <div class="dont"><div class="stage"><img src="web/logo.webp" alt="" style="filter:drop-shadow(1.2cqw 1.2cqw 0 #000) blur(.06cqw)"></div><div class="slash"></div><div class="lbl"><i>×</i>No agregar sombras ni efectos</div></div>
+    <div class="dont" style="background:url(web/mock-stickers.jpg) center/cover"><div class="stage"><img src="web/logo.webp" alt="" style="opacity:.85"></div><div class="slash"></div><div class="lbl" style="color:#fff;text-shadow:0 1px 4px #000"><i>×</i>No usar sobre fondos que compiten</div></div>
+    <div class="dont" style="background:var(--naranja)"><div class="stage"><img src="web/logo-1c-naranja.webp" alt="" style="filter:brightness(.9)"></div><div class="slash"></div><div class="lbl" style="color:#fff"><i>×</i>No quitar el borde sobre naranja</div></div>
+  </div>
+  <div class="folio"></div>
+</section>
+
+<!-- 07 PALETA PRINCIPAL -->
+<section class="page" id="p07">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>05 · Paleta principal</span></div>
+  <div class="pad"><p class="eyebrow" style="margin-top:2.4cqw">05 · Paleta principal</p><h2 class="h-m" style="margin-top:.6cqw">Naranja de marca, papel y tinta</h2></div>
+  <div class="pal">
+    <div class="sw" style="background:var(--naranja);color:#fff"><span class="pct">60%</span><span class="role">Primario · protagonista</span><span class="name">Naranja Manantial</span>
+      <table><tr><td>HEX</td><td>#FA6011</td></tr><tr><td>RGB</td><td>250 · 96 · 17</td></tr><tr><td>CMYK</td><td>0 · 62 · 93 · 2</td></tr><tr><td>PANTONE</td><td>1585 C (ref.)</td></tr></table></div>
+    <div class="sw" style="background:var(--crema);color:var(--tinta)"><span class="pct">25%</span><span class="role">Fondo · papel</span><span class="name">Crema Papel</span>
+      <table><tr><td>HEX</td><td>#FDF2E6</td></tr><tr><td>RGB</td><td>253 · 242 · 230</td></tr><tr><td>CMYK</td><td>0 · 4 · 9 · 1</td></tr><tr><td>PANTONE</td><td>7527 C 20% (ref.)</td></tr></table></div>
+    <div class="sw" style="background:#fff;color:var(--tinta);box-shadow:inset 1px 0 0 #eee"><span class="pct">10%</span><span class="role">Borde troquel</span><span class="name">Blanco</span>
+      <table><tr><td>HEX</td><td>#FFFFFF</td></tr><tr><td>RGB</td><td>255 · 255 · 255</td></tr><tr><td>CMYK</td><td>0 · 0 · 0 · 0</td></tr></table></div>
+    <div class="sw" style="background:var(--tinta);color:var(--crema)"><span class="pct">5%</span><span class="role">Texto · cine</span><span class="name">Tinta Noche</span>
+      <table><tr><td>HEX</td><td>#16110E</td></tr><tr><td>RGB</td><td>22 · 17 · 14</td></tr><tr><td>CMYK</td><td>0 · 22 · 36 · 91</td></tr></table></div>
+  </div>
+  <div class="folio" style="color:rgba(253,242,230,.6)"></div>
+</section>
+
+<!-- 08 PALETA ELÉCTRICA -->
+<section class="page cine" id="p08">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>06 · Paleta eléctrica</span></div>
+  <div class="pad">
+    <p class="eyebrow" style="margin-top:2.4cqw">06 · Paleta eléctrica</p>
+    <h2 class="h-m" style="margin-top:.6cqw;max-width:60cqw">Fondos de acento para campañas, stickers y redes. El naranja siempre gana.</h2>
+  </div>
+  <div class="elec">
+    <div class="chip grainy" style="background:var(--azul);color:#fff"><span class="use">Campañas · lanzamientos</span><div class="dot"></div><div><div class="nm">Azul<br>Eléctrico</div><div class="codes">#2E2BFF<br>RGB 46 · 43 · 255<br>CMYK 82 · 83 · 0 · 0<br>PMS 2726 C (ref.)</div></div></div>
+    <div class="chip grainy" style="background:var(--rosa);color:#fff"><span class="use">Promos · fechas especiales</span><div class="dot"></div><div><div class="nm">Rosa<br>Neón</div><div class="codes">#FF2E8B<br>RGB 255 · 46 · 139<br>CMYK 0 · 82 · 45 · 0<br>PMS 806 C (ref.)</div></div></div>
+    <div class="chip grainy" style="background:var(--lima);color:var(--tinta)"><span class="use">Novedades · drops</span><div class="dot"></div><div><div class="nm">Lima<br>Ácido</div><div class="codes">#C6FF2E<br>RGB 198 · 255 · 46<br>CMYK 22 · 0 · 82 · 0<br>PMS 802 C (ref.)</div></div></div>
+    <div class="chip grainy" style="background:var(--violeta);color:#fff"><span class="use">Agendas · temporada</span><div class="dot"></div><div><div class="nm">Violeta<br>Ultra</div><div class="codes">#7B2BFF<br>RGB 123 · 43 · 255<br>CMYK 52 · 83 · 0 · 0<br>PMS 2665 C (ref.)</div></div></div>
+    <div class="chip grainy" style="background:var(--cian);color:var(--tinta)"><span class="use">Envíos · info</span><div class="dot"></div><div><div class="nm">Cian<br>Voltaje</div><div class="codes">#00D2FF<br>RGB 0 · 210 · 255<br>CMYK 100 · 18 · 0 · 0<br>PMS 801 C (ref.)</div></div></div>
+  </div>
+  <div class="folio"></div>
+</section>
+
+<!-- 09 TIPOGRAFÍA -->
+<section class="page" id="p09">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>07 · Tipografía</span></div>
+  <div class="pad"><p class="eyebrow" style="margin-top:2.4cqw">07 · Tipografía</p></div>
+  <div class="typo">
+    <div class="specimen">
+      <div class="big">Aa</div>
+      <h3 class="h-m" style="margin-top:1cqw">Fredoka · Display</h3>
+      <p class="body" style="max-width:38cqw;margin-top:.6cqw">Redondeada y gruesa como las letras del logo. Para títulos, precios, stickers y todo lo que tiene que leerse de un vistazo.</p>
+      <div class="alpha">ABCDEFGHIJKLMNÑOPQRSTUVWXYZ<br>abcdefghijklmnñopqrstuvwxyz 0123456789 ¡!¿?&amp;@</div>
+      <div class="weights"><span style="font-weight:400"><small>Regular</small>Papel</span><span style="font-weight:500"><small>Medium</small>Papel</span><span style="font-weight:600"><small>Semibold</small>Papel</span><span style="font-weight:700"><small>Bold</small>Papel</span></div>
+    </div>
+    <div class="tscale">
+      <h3 class="h-m">Instrument Sans · Texto</h3>
+      <p class="body">Para párrafos, descripciones de producto, presupuestos y captions. JetBrains Mono queda para datos técnicos: códigos, medidas y precios en tabla.</p>
+      <div class="trow"><span class="k">H1 · Fredoka 700<br>64 / 60</span><span style="font-family:var(--f-display);font-weight:700;font-size:3cqw;line-height:1">Hecho con amor</span></div>
+      <div class="trow"><span class="k">H2 · Fredoka 600<br>36 / 40</span><span style="font-family:var(--f-display);font-weight:600;font-size:1.9cqw">Etiquetas para tu marca</span></div>
+      <div class="trow"><span class="k">Texto · Instrument 400<br>16 / 24</span><span style="font-size:1.05cqw;line-height:1.5">Imprimimos en papel ilustración de 300 g con laminado mate y troquel a medida.</span></div>
+      <div class="trow"><span class="k">Dato · JetBrains 500<br>12 / 16</span><span class="mono" style="font-size:.9cqw;letter-spacing:.08em">STICKER 5 × 5 CM · VINILO · ×100</span></div>
+    </div>
+  </div>
+  <div class="folio"></div>
+</section>
+
+<!-- 10 PROTAGONISTA -->
+<section class="page cine prot vignette" id="p10">
+  <div class="letterbox t"></div><div class="letterbox b"></div>
+  <div class="leak" style="width:36cqw;height:36cqw;right:4cqw;top:8cqw;background:rgba(250,96,17,.5)"></div>
+  <div class="copy">
+    <p class="eyebrow">08 · La protagonista</p>
+    <h2 class="h-xl" style="font-size:5.6cqw">Siempre a punto<br>de crear <em>algo.</em></h2>
+    <p class="lead">Es la cara de Manantial. Vive entre papeles, cafés y pedidos, y cada pieza de la marca la muestra en acción. Ilustración lineal naranja, rellenos crema y el borde blanco de sticker.</p>
+    <div class="rules">
+      <div><b>Siempre</b>Ojos cerrados y sonrisa, pelo rizado, remera crema y pantalón naranja ancho.</div>
+      <div><b>Siempre</b>Borde blanco troquelado alrededor de toda la figura.</div>
+      <div><b>Nunca</b>Agregar colores nuevos a la ilustración ni sombras realistas.</div>
+      <div><b>Nunca</b>Usarla sin acción: siempre está haciendo algo.</div>
+    </div>
+  </div>
+  <img class="pose" src="web/pose-papeles.webp" alt="La protagonista cargando una pila altísima de papeles a punto de caerse">
+  <div class="folio" style="z-index:9;bottom:4.2cqw"></div>
+</section>
+
+<!-- 11 POSES -->
+<section class="page" id="p11">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>09 · Poses</span></div>
+  <div class="pad"><p class="eyebrow" style="margin-top:2.4cqw">09 · Poses</p><h2 class="h-m" style="margin-top:.6cqw">Biblioteca de escenas para usar en redes, packaging y web</h2></div>
+  <div class="poses">
+    <div class="pz" style="background:var(--crema)"><img src="web/pose-cafe.webp" alt=""><div class="cap"><b>Café contra el margen</b><span>P-01</span></div></div>
+    <div class="pz t-halftone" style="color:#fff"><img src="web/pose-papeles.webp" alt=""><div class="cap"><b>Pila a punto de caer</b><span>P-02</span></div></div>
+    <div class="pz" style="background:var(--lima)"><img src="web/pose-tijera.webp" alt=""><div class="cap"><b>Recortando estrellas</b><span>P-03</span></div></div>
+    <div class="pz t-lined"><img src="web/pose-laptop.webp" alt=""><div class="cap"><b>Diseñando pedidos</b><span>P-04</span></div></div>
+    <div class="pz t-grid" style="color:#fff"><img src="web/pose-avion.webp" alt=""><div class="cap"><b>Avión de papel</b><span>P-05</span></div></div>
+    <div class="pz t-kraft" style="color:#fff"><img src="web/pose-caja.webp" alt=""><div class="cap"><b>Pedido en camino</b><span>P-06</span></div></div>
+    <div class="pz" style="background:var(--violeta);color:#fff"><img src="web/pose-festejo.webp" alt=""><div class="cap"><b>¡Nuevo drop!</b><span>P-07</span></div></div>
+    <div class="pz" style="background:var(--naranja);color:#fff"><img src="web/pose-avatar.webp" alt=""><div class="cap"><b>Hola, soy Manantial</b><span>P-08</span></div></div>
+  </div>
+  <div class="folio"></div>
+</section>
+
+<!-- STICKERS -->
+<section class="page stk" id="p-stickers">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>10 · Stickers</span></div>
+  <div class="stk-copy">
+    <p class="eyebrow">10 · Stickers</p>
+    <h2 class="h-l">La plancha<br>oficial.</h2>
+    <p class="body">Vinilo blanco brillante con troquel al borde. Va en cada pedido, en el packaging y como regalo. La protagonista, el logo y frases cortas de la marca.</p>
+    <p class="mono stk-spec">VINILO 80 µ · LAMINADO BRILLO<br>A5 · 148 × 210 MM · KISS-CUT</p>
+  </div>
+  <div class="sheet">
+    <div class="sheet-grid">
+      <div class="sk" style="grid-column:span 2;--r:-4deg"><img src="web/logo.webp" alt="Sticker del logo"></div>
+      <div class="sk" style="--r:6deg"><img src="web/pose-papeles.webp" alt="Sticker pila de papeles"></div>
+      <div class="sk" style="--r:-3deg"><div class="ico sk-ico"><img src="web/pose-avatar.webp" alt="Sticker avatar"></div></div>
+      <div class="sk" style="--r:8deg"><span class="tsk" style="background:var(--naranja);color:#fff">Hecho<br>con amor</span></div>
+      <div class="sk" style="--r:-5deg"><img src="web/pose-cafe.webp" alt="Sticker café"></div>
+      <div class="sk" style="--r:4deg"><img src="web/pose-tijera.webp" alt="Sticker tijera"></div>
+      <div class="sk" style="--r:-7deg"><span class="tsk" style="background:var(--lima);color:var(--tinta)">¡Gracias<br>por tu compra!</span></div>
+      <div class="sk" style="--r:5deg"><img src="web/pose-avion.webp" alt="Sticker avión de papel"></div>
+      <div class="sk" style="--r:-10deg"><span class="star"></span></div>
+      <div class="sk" style="--r:-4deg"><img src="web/pose-caja.webp" alt="Sticker caja de envío"></div>
+      <div class="sk" style="--r:6deg"><span class="tsk" style="background:var(--azul);color:#fff">Frágil<br><small>papelería adentro</small></span></div>
+      <div class="sk" style="--r:-3deg"><img src="web/pose-festejo.webp" alt="Sticker festejo"></div>
+      <div class="sk" style="--r:5deg"><img src="web/pose-laptop.webp" alt="Sticker laptop"></div>
+      <div class="sk" style="--r:-6deg"><span class="tsk round" style="background:var(--rosa);color:#fff">@manantial<br>_creaciones</span></div>
+    </div>
+    <span class="sheet-foot mono">MANANTIAL · PLANCHA 01 · 2026</span>
+  </div>
+  <div class="folio"></div>
+</section>
+
+<!-- 12 LOGO SOBRE COLOR -->
+<section class="page" id="p12">
+  <div class="onbg">
+    <div class="tile onbg-title"><p class="eyebrow">11 · Logo sobre color</p><h2 class="h-m">El borde blanco lo hace funcionar en cualquier fondo.</h2><p class="body" style="color:rgba(253,242,230,.7)">Fondos eléctricos y texturas de papelería. El logo va siempre completo, a color y con su borde.</p></div>
+    <div class="tile t-halftone"><img src="web/logo.webp" alt="Logo sobre azul eléctrico con semitono"><span class="tag">Azul eléctrico · semitono</span></div>
+    <div class="tile t-grid"><img src="web/logo.webp" alt="Logo sobre rosa neón cuadriculado"><span class="tag">Rosa neón · cuadriculado</span></div>
+    <div class="tile t-lima grainy"><img src="web/logo.webp" alt="Logo sobre lima ácido"><span class="tag">Lima ácido · grano</span></div>
+    <div class="tile t-stripes"><img src="web/logo.webp" alt="Logo sobre violeta con rayas"><span class="tag">Violeta ultra · rayas</span></div>
+    <div class="tile t-cian grainy"><img src="web/logo.webp" alt="Logo sobre cian degradé"><span class="tag">Cian voltaje · degradé</span></div>
+    <div class="tile t-kraft"><img src="web/logo.webp" alt="Logo sobre papel kraft"><span class="tag">Kraft · textura</span></div>
+    <div class="tile t-noche grainy"><img src="web/logo.webp" alt="Logo sobre negro con brillo naranja"><span class="tag">Noche · glow</span></div>
+  </div>
+  <div class="folio" style="color:#fff"></div>
+</section>
+
+<!-- TEMPORADA -->
+<section class="page" id="p-temporada">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>12 · Colores de temporada</span></div>
+  <div class="pad"><p class="eyebrow" style="margin-top:2.4cqw">12 · Colores de temporada</p><h2 class="h-m" style="margin-top:.6cqw">Fondos del momento para campañas que cambian con la temporada</h2></div>
+  <div class="season">
+    <div class="sea sky"><div class="cl c1"></div><div class="cl c2"></div><div class="cl c3"></div><div class="cl c4"></div><img src="web/logo.webp" alt="Logo sobre celeste cielo"><span class="sea-tag"><b>Celeste Cielo</b>#6EC1F7 · degradé con nubes</span></div>
+    <div class="sea" style="background:radial-gradient(circle at 50% 40%,#1c1c1f,#050506 70%)"><img src="web/logo.webp" alt="Logo sobre negro"><span class="sea-tag"><b>Negro Absoluto</b>#0A0A0B</span></div>
+    <div class="sea" style="background:#F0EEE9"><img src="web/logo.webp" alt="Logo sobre blanco Cloud Dancer" style="filter:drop-shadow(0 .6cqw 1.2cqw rgba(60,40,20,.18))"><span class="sea-tag"><b>Blanco Cloud Dancer</b>#F0EEE9 · Pantone 11-4201</span><span class="trend">Color del año 2026</span></div>
+    <div class="sea" style="background:#86A85A"><img src="web/logo.webp" alt="Logo sobre verde matcha"><span class="sea-tag"><b>Verde Matcha</b>#86A85A</span><span class="trend">Tendencia</span></div>
+    <div class="sea" style="background:#F6E59A"><img src="web/logo.webp" alt="Logo sobre amarillo manteca"><span class="sea-tag"><b>Amarillo Manteca</b>#F6E59A</span><span class="trend">Tendencia</span></div>
+    <div class="sea" style="background:#A47864"><img src="web/logo.webp" alt="Logo sobre Mocha Mousse"><span class="sea-tag"><b>Mocha Mousse</b>#A47864 · Pantone 17-1230</span></div>
+  </div>
+  <div class="folio"></div>
+</section>
+
+<!-- 13 TEXTURAS -->
+<section class="page" id="p13">
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>13 · Texturas</span></div>
+  <div class="pad"><p class="eyebrow" style="margin-top:2.4cqw">13 · Texturas</p><h2 class="h-m" style="margin-top:.6cqw">Sacadas de la papelería misma</h2></div>
+  <div class="tex">
+    <div class="tx t-grid"><div class="lab"><b>Cuadriculado</b><span>Hoja de cuaderno · 5 mm</span></div></div>
+    <div class="tx t-lined"><div class="lab"><b>Hoja rayada</b><span>Renglón + margen rojo</span></div><img src="web/pose-cafe.webp" alt=""></div>
+    <div class="tx t-kraft"><div class="lab"><b>Kraft</b><span>Envíos y bolsas</span></div></div>
+    <div class="tx t-halftone"><div class="lab"><b>Semitono</b><span>Risografía · 2 tintas</span></div></div>
+    <div class="tx t-stripes"><div class="lab"><b>Rayas 45°</b><span>Cinta de embalaje</span></div></div>
+    <div class="tx t-confetti"><div class="lab"><b>Confeti</b><span>Perforadora · fiestas</span></div><img src="web/pose-festejo.webp" alt=""></div>
+    <div class="tx t-lima grainy"><div class="lab"><b>Grano</b><span>Fotocopia · ruido</span></div></div>
+    <div class="tx t-noche grainy"><div class="lab"><b>Glow</b><span>Solo piezas de campaña</span></div></div>
+  </div>
+  <div class="folio"></div>
+</section>
+
+<!-- 14 INSTAGRAM -->
+<section class="page cine ig" id="p14">
+  <div class="leak" style="width:50cqw;height:24cqw;left:30cqw;bottom:-8cqw;background:rgba(250,96,17,.45)"></div>
+  <div class="head">
+    <p class="eyebrow">14 · Instagram</p>
+    <h2 class="h-l">Así se ve<br>en el feed.</h2>
+    <p class="handle">@manantial_creaciones</p>
+  </div>
+  <div class="ig-specs">
+    <div><b>Avatar</b>Pose P-08 sobre círculo naranja. Se lee a 110 px.</div>
+    <div><b>Grilla</b>Alternar foto de producto y placa de color con la protagonista.</div>
+    <div><b>Historias</b>Fondo eléctrico, título en Fredoka y un sticker lima de remate.</div>
+  </div>
+  <p class="ig-note">Números y textos del perfil son de ejemplo.</p>
+
+  <div class="phones">
+    <!-- story -->
+    <div class="phone l"><div class="screen">
+      <div class="island"></div>
+      <div class="story t-halftone">
+        <div class="sbar" style="color:#fff;position:relative;z-index:5"><span>9:41</span><span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#fff"/><rect x="10" y="2" width="3" height="10" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="19" height="8" rx="2" fill="#fff"/><rect x="24.5" y="4" width="2" height="4" rx="1" fill="#fff" opacity=".5"/></svg></span></div>
+        <div class="bars"><span class="on"></span><span class="on"></span><span></span><span></span></div>
+        <div class="who"><i><img src="web/pose-avatar.webp" alt=""></i>manantial_creaciones <small>2 h</small></div>
+        <div class="big">NUEVO<br>DROP DE<br>STICKERS</div>
+        <div class="sticker">¡Ya!</div>
+        <img class="art" src="web/pose-festejo.webp" alt="">
+        <div class="reply"><span>Enviar mensaje</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 3 9 13"/><path d="M22 3l-7 18-3-8-8-3z"/></svg></div>
+      </div>
+      <div class="glare"></div>
+    </div></div>
+
+    <!-- profile -->
+    <div class="phone center"><div class="screen">
+      <div class="island"></div>
+      <div class="sbar"><span>9:41</span><span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></div>
+      <div class="ig-top"><span class="u"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" style="width:4.4cqw"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>manantial_creaciones<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" style="width:4cqw"><path d="m6 9 6 6 6-6"/></svg></span><span style="display:flex;gap:4cqw"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span></div>
+      <div class="prof">
+        <div class="av"><div><img src="web/pose-avatar.webp" alt=""></div></div>
+        <div class="stats"><div><b>248</b><span>posts</span></div><div><b>12,4 mil</b><span>seguidores</span></div><div><b>312</b><span>seguidos</span></div></div>
+      </div>
+      <div class="bio"><b>Manantial · Papelería creativa</b><br><span class="cat">Artículos de papelería</span><br>Etiquetas, tarjetas y packaging para tu emprendimiento ✦<br>Hacemos envíos a todo el país 📦<br><a>linktr.ee/manantial_creaciones</a></div>
+      <div class="ig-btns"><span class="f">Seguir</span><span>Mensaje</span><span>+</span></div>
+      <div class="hl">
+        <div><i><span style="background-color:var(--naranja);background-image:url(web/pose-caja.webp);background-size:80%;background-repeat:no-repeat;background-position:center 30%"></span></i>Pedidos</div>
+        <div><i><span style="background-image:url(web/mock-stickers.jpg)"></span></i>Stickers</div>
+        <div><i><span style="background-image:url(web/mock-cuaderno.jpg)"></span></i>Agendas</div>
+        <div><i><span style="background-color:var(--azul);background-image:url(web/pose-avion.webp);background-size:90%;background-repeat:no-repeat;background-position:center"></span></i>Envíos</div>
+        <div><i><span style="background-image:url(web/mock-tarjetas.jpg)"></span></i>Tarjetas</div>
+      </div>
+      <div class="tabs"><span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><rect x="3" y="3" width="18" height="18"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 9 5 3-5 3z"/></svg></span><span><svg viewBox="0 0 24 24" fill="none" stroke="#999" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7 19c1-3 9-3 10 0"/></svg></span></div>
+      <div class="feed">
+        <div style="background-image:url(web/mock-bolsa.jpg)"></div>
+        <div style="background:var(--naranja)"><p>Lunes de café y pedidos</p><img src="web/pose-cafe.webp" alt=""></div>
+        <div style="background-image:url(web/mock-stickers.jpg)"></div>
+        <div class="t-halftone"><p>Temporada de agendas</p><img src="web/pose-papeles.webp" alt=""></div>
+        <div style="background-image:url(web/mock-packaging.jpg)"></div>
+        <div style="background:var(--lima)"><p style="color:var(--tinta)">Recortes nuevos</p><img src="web/pose-tijera.webp" alt="" style="height:70%"></div>
+      </div>
+      <div class="glare"></div>
+    </div></div>
+
+    <!-- post -->
+    <div class="phone r"><div class="screen">
+      <div class="island"></div>
+      <div class="sbar"><span>9:41</span><span class="icons"><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3" fill="none" stroke="#000" opacity=".4"/><rect x="2" y="2" width="19" height="8" rx="2"/><rect x="24.5" y="4" width="2" height="4" rx="1" opacity=".4"/></svg></span></div>
+      <div class="ig-top" style="justify-content:center;position:relative"><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" style="position:absolute;left:4cqw;width:5cqw"><path d="m15 6-6 6 6 6"/></svg><span class="u" style="font-size:4.4cqw;flex-direction:column;gap:0;line-height:1.1;text-align:center"><small style="font-weight:500;color:#737373;font-size:3cqw">MANANTIAL_CREACIONES</small>Publicaciones</span></div>
+      <div class="post-top"><i><img src="web/pose-avatar.webp" alt=""></i><div><b>manantial_creaciones</b><small>Buenos Aires, Argentina</small></div></div>
+      <div class="post-img" style="background-image:url(web/mock-tote.jpg)"></div>
+      <div class="post-actions"><div><svg viewBox="0 0 24 24" fill="#ff3040"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6C19 16.5 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M22 3 9 13"/><path d="M22 3l-7 18-3-8-8-3z"/></svg></div><svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2"><path d="M6 3h12v18l-6-5-6 5z"/></svg></div>
+      <div class="post-txt"><b>1.284 Me gusta</b><br><b>manantial_creaciones</b> Llegaron las totes ✦ para llevar tus cuadernos a todos lados. Stock limitado.<br><span class="muted">Ver los 86 comentarios</span></div>
+      <div class="glare"></div>
+    </div></div>
+  </div>
+  <div class="folio" style="z-index:9"></div>
+</section>
+
+<!-- FONDOS DE PANTALLA -->
+<section class="page cine devices-page" id="p-wallpapers">
+  <div class="leak" style="width:44cqw;height:24cqw;left:36cqw;top:16cqw;background:rgba(110,193,247,.28)"></div>
+  <div class="run"><span><b>Manantial</b> · Manual de Marca</span><span>15 · Fondos de pantalla</span></div>
+  <div class="dev-copy">
+    <p class="eyebrow">15 · Fondos de pantalla</p>
+    <h2 class="h-l">Para regalar<br>a clientas.</h2>
+    <p class="body">Tres fondos listos para descargar desde Instagram o con cada compra.</p>
+    <p class="mono dev-spec">IPHONE · 1290 × 2796 PX<br>MAC · 2880 × 1800 PX</p>
+  </div>
+  <div class="devices">
+    <div class="macbook">
+      <div class="mb-screen"><img src="web/wp-mac-cielo.jpg" alt="Fondo de pantalla de Mac celeste con el logo"><span class="mb-notch"></span><div class="glare"></div></div>
+      <div class="mb-base"></div>
+    </div>
+    <div class="phone dev-phone"><div class="screen"><img class="wp" src="web/wp-iphone-naranja.jpg" alt="Fondo de iPhone naranja"><div class="island"></div><div class="lock"><small>viernes 27 de noviembre</small>9:41</div><div class="glare"></div></div></div>
+    <div class="phone dev-phone"><div class="screen"><img class="wp" src="web/wp-iphone-cielo.jpg" alt="Fondo de iPhone celeste"><div class="island"></div><div class="lock"><small>viernes 27 de noviembre</small>9:41</div><div class="glare"></div></div></div>
+  </div>
+  <div class="folio"></div>
+</section>
+
+<!-- 15 MOCKUP HERO -->
+<section class="page cine mk-hero vignette" id="p15">
+  <img class="full" src="web/mock-bolsa.jpg" alt="Bolsa kraft con el logo Manantial sobre una mesa de papelería">
+  <div class="grade"></div>
+  <div class="letterbox t"></div><div class="letterbox b"></div>
+  <div class="rec"><i></i>REC · 4K · 24 FPS</div>
+  <div class="slate"><span class="scene">16 · Mockups · Escena 01</span><h2 class="h-l">La bolsa.</h2></div>
+  <div class="tc">TC 00:01:12:08<br>A-CAM · 50 MM · f/1.8</div>
+</section>
+
+<!-- 16 MOCKUPS A -->
+<section class="page cine" id="p16">
+  <div class="mk-grid a">
+    <div class="mk m1"><img src="web/mock-tarjetas.jpg" alt="Tarjetas personales Manantial en naranja y crema"><div class="lb"><small>Escena 02</small><b>Tarjetas personales</b></div></div>
+    <div class="mk"><img src="web/mock-stickers.jpg" alt="Plancha de stickers troquelados Manantial"><div class="lb"><small>Escena 03</small><b>Plancha de stickers</b></div></div>
+    <div class="mk"><img src="web/mock-taza.jpg" alt="Taza con el logo Manantial"><div class="lb"><small>Escena 04</small><b>Taza de estudio</b></div></div>
+  </div>
+  <div class="folio" style="z-index:9;color:rgba(255,255,255,.7)"></div>
+</section>
+
+<!-- 17 MOCKUPS B -->
+<section class="page cine" id="p17">
+  <div class="mk-grid b">
+    <div class="mk m1"><img src="web/mock-tote.jpg" alt="Tote bag Manantial en la calle"><div class="lb"><small>Escena 05</small><b>Tote bag</b></div></div>
+    <div class="mk"><img src="web/mock-packaging.jpg" alt="Caja de envío con sticker Manantial"><div class="lb"><small>Escena 06</small><b>Packaging de envío</b></div></div>
+    <div class="mk"><img src="web/mock-vidriera.jpg" alt="Vidriera de local con el logo Manantial de noche"><div class="lb"><small>Escena 07</small><b>Vidriera</b></div></div>
+  </div>
+  <div class="folio" style="z-index:9;color:rgba(255,255,255,.7)"></div>
+</section>
+
+<!-- MOCKUP LLAVEROS -->
+<section class="page cine mk-hero vignette" id="p-llaveros">
+  <img class="full" src="web/mock-llaveros.jpg" alt="Llaveros de acrílico de la protagonista y el logo Manantial">
+  <div class="grade"></div>
+  <div class="letterbox t"></div><div class="letterbox b"></div>
+  <div class="rec"><i></i>REC · 4K · 24 FPS</div>
+  <div class="slate"><span class="scene">16 · Mockups · Escena 08</span><h2 class="h-l">Llaveros.</h2></div>
+  <div class="tc">TC 00:04:41:16<br>B-CAM · MACRO 100 MM · f/2.8</div>
+</section>
+
+<!-- MOCKUPS C -->
+<section class="page cine" id="p-mock-c">
+  <div class="mk-grid c">
+    <div class="mk"><img src="web/mock-funda.jpg" alt="Funda de iPhone naranja con el logo"><div class="lb"><small>Escena 09</small><b>Funda de iPhone</b></div></div>
+    <div class="mk"><img src="web/mock-wallpaper-mac.jpg" alt="MacBook con fondo de pantalla Manantial"><div class="lb"><small>Escena 10</small><b>Fondo de Mac</b></div></div>
+    <div class="mk"><img src="web/mock-wallpaper-iphone.jpg" alt="iPhone con fondo de pantalla Manantial"><div class="lb"><small>Escena 11</small><b>Fondo de iPhone</b></div></div>
+    <div class="mk"><img src="web/mock-cuaderno-espiral.jpg" alt="Cuadernos con espiral con el logo en la tapa"><div class="lb"><small>Escena 12</small><b>Portadas de cuaderno</b></div></div>
+  </div>
+  <div class="folio" style="z-index:9;color:rgba(255,255,255,.7)"></div>
+</section>
+
+<!-- 18 CRÉDITOS -->
+<section class="page cine end vignette" id="p18">
+  <div class="letterbox t"></div><div class="letterbox b"></div>
+  <div class="roll">
+    <img src="web/logo.webp" alt="Logo Manantial">
+    <div class="credits-list">
+      <span>Marca</span><span>Manantial Creaciones</span>
+      <span>Rubro</span><span>Papelería creativa</span>
+      <span>Manual</span><span>Edición 01 · 2026</span>
+      <span>Dirección de arte</span><span>Pau y Roman Estudio</span>
+    </div>
+    <p class="ig-big">@manantial_creaciones</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('.page'));
+  var total=String(pages.length).padStart(2,'0');
+  pages.forEach(function(p,i){ var f=p.querySelector('.folio'); if(f) f.textContent=String(i+1).padStart(2,'0'); });
+  var sel='.eyebrow,.h-xl,.h-l,.h-m,.lead,.body,.index-item,.pill,.kv>div,.spec,.vcard,.dont,.sw,.chip,.specimen,.trow,.rules>div,.pz,.tile,.tx,.phone,.mk,.slate,.tc,.sk,.sea,.macbook,.credits-list,.ig-big,.ig-specs>div,.handle,.title-band,.credits,.construct,.stk-spec,.dev-spec';
+  pages.forEach(function(p){ [].slice.call(p.querySelectorAll(sel)).forEach(function(el,i){ if(el.closest('.phone .screen')) return; el.classList.add('rv'); el.style.setProperty('--i', Math.min(i,16)); }); });
+  [].slice.call(document.querySelectorAll('.pz')).forEach(function(el,i){ el.style.setProperty('--i', i); });
+  var counter=document.getElementById('counter'), prog=document.getElementById('progress');
+  if('IntersectionObserver' in window){
+    document.documentElement.classList.add('anim');
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); } }); },{threshold:.18});
+    pages.forEach(function(p){ io.observe(p); });
+    var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ counter.textContent=String(pages.indexOf(e.target)+1).padStart(2,'0')+' / '+total; } }); },{threshold:.55});
+    pages.forEach(function(p){ io2.observe(p); });
+  }
+  counter.textContent='01 / '+total;
+  function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; prog.style.setProperty('--p', max>0 ? (h.scrollTop/max).toFixed(4) : 0); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  window.addEventListener('beforeprint',function(){ pages.forEach(function(p){ p.classList.add('in'); }); });
+})();
+</script>
+<script>
+document.getElementById('btn-pdf').addEventListener('click', function(){
+  var imgs = Array.prototype.slice.call(document.images);
+  Promise.all(imgs.map(function(i){ return i.complete ? 0 : new Promise(function(r){ i.onload = i.onerror = r; }); }))
+    .then(function(){ return document.fonts ? document.fonts.ready : 0; })
+    .then(function(){ window.print(); });
+});
+</script>
+</body>
+</html>
