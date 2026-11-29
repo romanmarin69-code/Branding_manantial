@@ -46,7 +46,7 @@ h1,h2,h3{text-wrap:balance}
   background:rgba(13,10,8,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);color:var(--crema)}
 .toolbar .brand{display:flex;align-items:center;gap:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .toolbar .brand i{width:9px;height:9px;border-radius:50%;background:var(--naranja);box-shadow:0 0 12px var(--naranja)}
-.btn-pdf{appearance:none;border:0;cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.08em;
+.btn-pdf{appearance:none;border:0;cursor:pointer;text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.08em;
   color:var(--blanco);background:var(--naranja);padding:12px 22px;border-radius:999px;display:flex;align-items:center;gap:10px;
   box-shadow:0 0 0 3px rgba(255,255,255,.95),0 10px 30px -8px rgba(250,96,17,.9);transition:transform .15s ease,box-shadow .15s ease}
 .btn-pdf:hover{transform:translateY(-1px);box-shadow:0 0 0 3px #fff,0 14px 36px -8px rgba(250,96,17,1)}
@@ -54,6 +54,13 @@ h1,h2,h3{text-wrap:balance}
 .btn-pdf svg{width:18px;height:18px}
 .tip{font-size:12px;opacity:.6;font-family:var(--f-body)}
 @media (max-width:700px){.tip{display:none}}
+.btn-pdf{white-space:nowrap;flex:none}
+@media (max-width:560px){
+  .toolbar{padding-top:10px;padding-bottom:10px}
+  .toolbar .brand{font-size:10px;letter-spacing:.1em;min-width:0}
+  .counter{display:none}
+  .btn-pdf{font-size:13px;padding:10px 16px;gap:8px}
+}
 
 /* ---------- pages ---------- */
 .deck{max-width:1600px;margin:0 auto;display:grid;gap:28px}
@@ -459,11 +466,11 @@ h1,h2,h3{text-wrap:balance}
   <div class="brand"><i></i>Manantial · Manual de Marca · v1.0</div>
   <div style="display:flex;align-items:center;gap:16px">
     <span class="counter" id="counter">01 / 23</span>
-    <span class="tip">En el diálogo elegí “Guardar como PDF”</span>
-    <button class="btn-pdf" id="btn-pdf" type="button" aria-label="Exportar el manual a PDF">
+    <span class="tip">PDF · 23 láminas · 61 MB</span>
+    <a class="btn-pdf" id="btn-pdf" href="Manantial-Manual-de-Marca.pdf" download="Manantial-Manual-de-Marca.pdf" aria-label="Descargar el manual en PDF">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-      EXPORTAR A PDF
-    </button>
+      DESCARGAR PDF
+    </a>
   </div>
 </header>
 
@@ -953,14 +960,6 @@ h1,h2,h3{text-wrap:balance}
   window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
   window.addEventListener('beforeprint',function(){ pages.forEach(function(p){ p.classList.add('in'); }); });
 })();
-</script>
-<script>
-document.getElementById('btn-pdf').addEventListener('click', function(){
-  var imgs = Array.prototype.slice.call(document.images);
-  Promise.all(imgs.map(function(i){ return i.complete ? 0 : new Promise(function(r){ i.onload = i.onerror = r; }); }))
-    .then(function(){ return document.fonts ? document.fonts.ready : 0; })
-    .then(function(){ window.print(); });
-});
 </script>
 </body>
 </html>
